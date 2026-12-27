@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Al Rashid Cooling | مؤسسة الراشد للتبريد والتكييف</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Inter & Cairo/Tajawal -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&family=Tajawal:wght@500;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind Custom Theme -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: '#0b1f3a',
+            'navy-light': '#132f54',
+            skycool: '#0ea5e9',
+            'skycool-dark': '#0284c7',
+            slatebg: '#f4f7fb',
+            wa: '#25d366',
+            'wa-dark': '#1ebe5d',
+          },
+          fontFamily: {
+            sans: ['Inter', 'Cairo', 'sans-serif'],
+            arabic: ['Cairo', 'Tajawal', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Smooth FAQ Accordion */
+    .faq-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease;
+    }
+    .faq-item.active .faq-content {
+      max-height: 300px;
+    }
+    .faq-item.active .faq-chevron {
+      transform: rotate(180deg);
+    }
+
+    /* Subtle pulse for floating WhatsApp button & map pin */
+    @keyframes pulse-ring {
+      0%, 100% { transform: scale(1); box-shadow: 0 10px 25px rgba(37, 211, 102, 0.35); }
+      50% { transform: scale(1.06); box-shadow: 0 14px 32px rgba(37, 211, 102, 0.55); }
+    }
+    .wa-pulse {
+      animation: pulse-ring 2.6s infinite ease-in-out;
+    }
+    @keyframes pin-bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+    .pin-float {
+      animation: pin-bounce 2.2s infinite ease-in-out;
+    }
+
+    /* Apply Cairo font cleanly in RTL Arabic mode */
+    html[dir="rtl"] body {
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+    }
+  </style>
+</head>
+<body class="font-sans text-slate-800 bg-white antialiased overflow-x-hidden">
+
+  <!-- ===================== 1. TOP CONTACT BAR ===================== -->
+  <div class="bg-navy text-white text-xs sm:text-sm py-2.5 border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex flex-wrap items-center gap-4 sm:gap-6">
+        <a href="https://wa.me/966509824856" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 font-semibold text-wa hover:text-green-300 transition">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.01c-.24.68-1.42 1.31-1.95 1.38-.5.07-1.12.1-1.81-.12-.42-.13-.95-.31-1.64-.61-2.88-1.24-4.76-4.14-4.9-4.33-.14-.19-1.17-1.56-1.17-2.97 0-1.41.74-2.1 1-2.38.26-.28.57-.35.76-.35.19 0 .38 0 .55.01.18.01.42-.07.65.49.24.58.81 1.99.88 2.13.07.14.12.31.02.5-.1.19-.15.31-.29.47-.14.17-.3.37-.43.5-.14.14-.29.3-.13.58.17.28.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.29 1.41.28.14.45.12.62-.07.17-.19.71-.83.9-1.11.19-.28.38-.24.64-.14.26.1 1.66.78 1.95.92.28.14.47.21.54.33.07.12.07.68-.17 1.36z"/></svg>
+          <span dir="ltr">0509824856</span>
+        </a>
+        <a href="mailto:info@alrashidcooling.com" class="hidden md:inline-flex items-center gap-1.5 text-slate-200 hover:text-skycool transition">
+          <svg class="w-4 h-4 text-skycool" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+          <span dir="ltr">info@alrashidcooling.com</span>
+        </a>
+        <a href="https://www.google.com/maps/search/?api=1&query=RDLC3939+Dhahrat+Laban+Riyadh+13787" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 text-sky-200 hover:text-white transition">
+          <svg class="w-4 h-4 text-skycool" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a2 2 0 01-2.828 0l-4.243-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          <span data-en="RDLC3939 · Dhahrat Laban, Riyadh" data-ar="RDLC3939 · حي ظهرة لبن، الرياض">RDLC3939 · Dhahrat Laban, Riyadh</span>
+        </a>
+      </div>
+
+      <!-- Top Bar Language Toggle -->
+      <button type="button" onclick="toggleLanguage()" class="inline-flex items-center gap-1.5 bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold text-xs px-3 py-1 rounded-full transition">
+        <svg class="w-3.5 h-3.5 text-skycool" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129"/></svg>
+        <span class="lang-toggle-label">العربية</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ===================== 2. STICKY NAVBAR ===================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md shadow-sm border-b border-slate-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20 gap-3">
+        <!-- Logo -->
+        <a href="#home" class="flex items-center gap-3 group shrink-0">
+          <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-navy to-skycool text-white flex items-center justify-center shadow-md group-hover:scale-105 transition">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07M12 7l2-2m-2 2l-2-2m2 12l2 2m-2-2l-2 2"/></svg>
+          </div>
+          <div>
+            <div class="font-extrabold text-lg sm:text-xl text-navy leading-tight" data-en="Al Rashid Cooling" data-ar="مؤسسة الراشد">
+              Al Rashid Cooling
+            </div>
+            <div class="text-[11px] font-bold text-skycool leading-tight" data-en="مؤسسة الراشد للتبريد والتكييف" data-ar="للتبريد والتكييف">
+              مؤسسة الراشد للتبريد والتكييف
+            </div>
+          </div>
+        </a>
+
+        <!-- Desktop Nav Links -->
+        <nav class="hidden lg:flex items-center gap-7 text-sm font-semibold text-slate-700">
+          <a href="#home" class="hover:text-skycool transition" data-en="Home" data-ar="الرئيسية">Home</a>
+          <a href="#services" class="hover:text-skycool transition" data-en="Services" data-ar="خدماتنا">Services</a>
+          <a href="#about" class="hover:text-skycool transition" data-en="About" data-ar="من نحن">About</a>
+          <a href="#process" class="hover:text-skycool transition" data-en="Process" data-ar="آلية العمل">Process</a>
+          <a href="#faqs" class="hover:text-skycool transition" data-en="FAQs" data-ar="الأسئلة الشائعة">FAQs</a>
+          <a href="#contact" class="hover:text-skycool transition" data-en="Contact" data-ar="اتصل بنا">Contact</a>
+        </nav>
+
+        <!-- Navbar Actions -->
+        <div class="flex items-center gap-2.5">
+          <!-- Language Toggle Button -->
+          <button type="button" onclick="toggleLanguage()" class="inline-flex items-center gap-1.5 bg-slatebg hover:bg-slate-200 border border-slate-200 text-navy font-bold text-xs sm:text-sm px-3.5 py-2.5 rounded-xl transition">
+            <span class="lang-toggle-label">العربية</span>
+          </button>
+
+          <!-- Direct WhatsApp Button -->
+          <a href="https://wa.me/966509824856" target="_blank" rel="noopener" class="hidden sm:inline-flex items-center gap-2 bg-wa hover:bg-wa-dark text-white font-bold text-sm px-5 py-2.5 rounded-xl shadow-md hover:shadow-lg transition">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.01c-.24.68-1.42 1.31-1.95 1.38-.5.07-1.12.1-1.81-.12-.42-.13-.95-.31-1.64-.61-2.88-1.24-4.76-4.14-4.9-4.33-.14-.19-1.17-1.56-1.17-2.97 0-1.41.74-2.1 1-2.38.26-.28.57-.35.76-.35.19 0 .38 0 .55.01.18.01.42-.07.65.49.24.58.81 1.99.88 2.13.07.14.12.31.02.5-.1.19-.15.31-.29.47-.14.17-.3.37-.43.5-.14.14-.29.3-.13.58.17.28.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.29 1.41.28.14.45.12.62-.07.17-.19.71-.83.9-1.11.19-.28.38-.24.64-.14.26.1 1.66.78 1.95.92.28.14.47.21.54.33.07.12.07.68-.17 1.36z"/></svg>
+            <span data-en="WhatsApp" data-ar="واتساب">WhatsApp</span>
+          </a>
+
+          <!-- Mobile Hamburger -->
+          <button id="mobileMenuBtn" class="lg:hidden p-2.5 rounded-xl text-navy hover:bg-slatebg transition" aria-label="Toggle Menu">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Menu Drawer -->
+    <div id="mobileMenu" class="hidden lg:hidden bg-white border-t border-slate-100 px-4 py-4 shadow-lg">
+      <div class="flex flex-col space-y-2 font-semibold text-slate-700">
+        <a href="#home" class="py-2.5 px-3 rounded-xl hover:bg-slatebg hover:text-skycool" data-en="Home" data-ar="الرئيسية">Home</a>
+        <a href="#services" class="py-2.5 px-3 rounded-xl hover:bg-slatebg hover:text-skycool" data-en="Services" data-ar="خدماتنا">Services</a>
+        <a href="#about" class="py-2.5 px-3 rounded-xl hover:bg-slatebg hover:text-skycool" data-en="About" data-ar="من نحن">About</a>
+        <a href="#process" class="py-2.5 px-3 rounded-xl hover:bg-slatebg hover:text-skycool" data-en="Process" data-ar="آلية العمل">Process</a>
+        <a href="#faqs" class="py-2.5 px-3 rounded-xl hover:bg-slatebg hover:text-skycool" data-en="FAQs" data-ar="الأسئلة الشائعة">FAQs</a>
+        <a href="#contact" class="py-2.5 px-3 rounded-xl hover:bg-slatebg hover:text-skycool" data-en="Contact" data-ar="اتصل بنا">Contact</a>
+        <div class="pt-2">
+          <a href="https://wa.me/966509824856" target="_blank" rel="noopener" class="w-full inline-flex items-center justify-center gap-2 bg-wa hover:bg-wa-dark text-white py-3 rounded-xl font-bold text-sm">
+            <span data-en="Chat on WhatsApp (0509824856)" data-ar="تواصل عبر واتساب (0509824856)">Chat on WhatsApp (0509824856)</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================== 3. HERO SECTION ===================== -->
+  <section id="home" class="relative bg-navy text-white overflow-hidden">
+    <!-- Background Image Overlay -->
+    <div class="absolute inset-0 bg-gradient-to-br from-navy via-navy-light to-slate-900"></div>
+    <div class="absolute inset-0 opacity-20 bg-cover bg-center pointer-events-none" style="background-image: url('https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=1400&q=80');"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28">
+      <div class="max-w-3xl">
+        <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-white/15 rounded-full px-4 py-1.5 text-xs sm:text-sm font-medium text-sky-200 mb-6">
+          <span class="w-2.5 h-2.5 rounded-full bg-wa animate-pulse"></span>
+          <span data-en="Dhahrat Laban, Riyadh • Same-Day Service • 24/7 Emergency" data-ar="حي ظهرة لبن، الرياض • خدمة في نفس اليوم • طوارئ 24/7">Dhahrat Laban, Riyadh &bull; Same-Day Service &bull; 24/7 Emergency</span>
+        </div>
+
+        <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold leading-tight tracking-tight mb-5" data-en="Professional AC & Home Appliance Repair in Dhahrat Laban, Riyadh" data-ar="صيانة احترافية للمكيفات والأجهزة المنزلية في حي ظهرة لبن، الرياض">
+          Professional AC &amp; Home Appliance Repair in Dhahrat Laban, Riyadh
+        </h1>
+
+        <p class="text-base sm:text-lg text-slate-200 leading-relaxed mb-9 max-w-2xl" data-en="Fast same-day diagnostics, Freon gas refilling, compressor repair, and guaranteed washing machine & refrigerator service by certified technicians across Dhahrat Laban District." data-ar="فحص فوري في نفس اليوم، تعبئة غاز الفريون، إصلاح الكمبروسر، وصيانة مضمونة للغسالات والثلاجات على يد فنيين معتمدين في حي ظهرة لبن بالرياض.">
+          Fast same-day diagnostics, Freon gas refilling, compressor repair, and guaranteed washing machine &amp; refrigerator service by certified technicians across Dhahrat Laban District.
+        </p>
+
+        <!-- Direct WhatsApp CTA ONLY -->
+        <div class="flex flex-wrap items-center gap-4">
+          <a href="https://wa.me/966509824856" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-3 bg-wa hover:bg-wa-dark text-white font-extrabold px-8 py-4 rounded-xl shadow-lg hover:shadow-xl transition text-base sm:text-lg">
+            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.01c-.24.68-1.42 1.31-1.95 1.38-.5.07-1.12.1-1.81-.12-.42-.13-.95-.31-1.64-.61-2.88-1.24-4.76-4.14-4.9-4.33-.14-.19-1.17-1.56-1.17-2.97 0-1.41.74-2.1 1-2.38.26-.28.57-.35.76-.35.19 0 .38 0 .55.01.18.01.42-.07.65.49.24.58.81 1.99.88 2.13.07.14.12.31.02.5-.1.19-.15.31-.29.47-.14.17-.3.37-.43.5-.14.14-.29.3-.13.58.17.28.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.29 1.41.28.14.45.12.62-.07.17-.19.71-.83.9-1.11.19-.28.38-.24.64-.14.26.1 1.66.78 1.95.92.28.14.47.21.54.33.07.12.07.68-.17 1.36z"/></svg>
+            <span data-en="Chat on WhatsApp" data-ar="تواصل عبر واتساب الآن">Chat on WhatsApp</span>
+            <span dir="ltr" class="bg-white/20 px-2.5 py-0.5 rounded-lg text-sm">0509824856</span>
+          </a>
+        </div>
+
+        <!-- Trust Badges -->
+        <div class="mt-10 flex flex-wrap items-center gap-6 text-sm text-sky-100">
+          <div class="flex items-center gap-2">
+            <span class="w-5 h-5 rounded-full bg-wa/20 text-wa flex items-center justify-center text-xs font-bold">✓</span>
+            <span data-en="Certified Technicians" data-ar="فنيون معتمدون">Certified Technicians</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="w-5 h-5 rounded-full bg-wa/20 text-wa flex items-center justify-center text-xs font-bold">✓</span>
+            <span data-en="Transparent Pricing" data-ar="أسعار واضحة ومناسبة">Transparent Pricing</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="w-5 h-5 rounded-full bg-wa/20 text-wa flex items-center justify-center text-xs font-bold">✓</span>
+            <span data-en="Repair Warranty Included" data-ar="ضمان شامل على الصيانة">Repair Warranty Included</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 4. OUR SERVICES SECTION ===================== -->
+  <section id="services" class="py-20 bg-slatebg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <span class="text-skycool font-bold text-xs sm:text-sm uppercase tracking-widest" data-en="Our Core Services" data-ar="خدماتنا الأساسية">Our Core Services</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-navy mt-2 mb-3" data-en="Complete Cooling & Appliance Repair" data-ar="حلول متكاملة لصيانة التكييف والأجهزة المنزلية">
+          Complete Cooling &amp; Appliance Repair
+        </h2>
+        <p class="text-slate-600" data-en="Fast on-site repair, maintenance, and installation across Dhahrat Laban District, Riyadh." data-ar="خدمة سريعة في الموقع للصيانة والإصلاح والتركيب في حي ظهرة لبن، الرياض.">Fast on-site repair, maintenance, and installation across Dhahrat Laban District, Riyadh.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <!-- Service 1 -->
+        <div class="bg-white rounded-2xl p-7 shadow-md hover:shadow-xl transition duration-300 border border-slate-100 flex flex-col">
+          <div class="w-14 h-14 rounded-2xl bg-skycool/10 text-skycool flex items-center justify-center mb-5">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 7h18a2 2 0 012 2v4a2 2 0 01-2 2H3a2 2 0 01-2-2V9a2 2 0 012-2zm3 8l-1 4m7-4v4m6-4l1 4M6 11h12"/></svg>
+          </div>
+          <h3 class="text-xl font-bold text-navy mb-2" data-en="Air Conditioner Repair & Installation" data-ar="صيانة وتركيب المكيفات">Air Conditioner Repair &amp; Installation</h3>
+          <p class="text-slate-600 text-sm mb-4" data-en="Complete cooling solutions for split, window, ducted, and central AC units." data-ar="حلول تبريد متكاملة لمكيفات السبليت والشباك والمركزي والكونسيلد.">Complete cooling solutions for split, window, ducted, and central AC units.</p>
+          <ul class="space-y-2 text-sm text-slate-600 mb-6 flex-grow">
+            <li class="flex items-center gap-2"><span class="text-skycool font-bold">•</span> <span data-en="Freon gas refilling & leak repair" data-ar="تعبئة غاز الفريون وإصلاح التهريب">Freon gas refilling &amp; leak repair</span></li>
+            <li class="flex items-center gap-2"><span class="text-skycool font-bold">•</span> <span data-en="Compressor & PCB troubleshooting" data-ar="فحص وإصلاح الكمبروسر واللوحة الإلكترونية">Compressor &amp; PCB troubleshooting</span></li>
+            <li class="flex items-center gap-2"><span class="text-skycool font-bold">•</span> <span data-en="Deep coil wash & new AC install" data-ar="غسيل شامل وتركيب مكيفات جديدة">Deep coil wash &amp; new AC install</span></li>
+          </ul>
+          <a href="https://wa.me/966509824856?text=Hello%20Al%20Rashid%20Cooling%2C%20I%20need%20AC%20repair%20in%20Dhahrat%20Laban" target="_blank" rel="noopener" class="w-full inline-flex items-center justify-center gap-2 bg-wa hover:bg-wa-dark text-white font-bold text-sm py-3 rounded-xl transition">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2z"/></svg>
+            <span data-en="Book via WhatsApp" data-ar="احجز عبر واتساب">Book via WhatsApp</span>
+          </a>
+        </div>
+
+        <!-- Service 2 -->
+        <div class="bg-white rounded-2xl p-7 shadow-md hover:shadow-xl transition duration-300 border border-slate-100 flex flex-col">
+          <div class="w-14 h-14 rounded-2xl bg-navy/10 text-navy flex items-center justify-center mb-5">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="13" r="4"/><path stroke-linecap="round" d="M8 7h2m4 0h2"/></svg>
+          </div>
+          <h3 class="text-xl font-bold text-navy mb-2" data-en="Washing Machine Repair" data-ar="صيانة الغسالات الأوتوماتيك">Washing Machine Repair</h3>
+          <p class="text-slate-600 text-sm mb-4" data-en="Fast repair for front-load, top-load, automatic, and semi-automatic washers." data-ar="إصلاح سريع للغسالات الأوتوماتيك ونصف الأوتوماتيك لجميع الماركات.">Fast repair for front-load, top-load, automatic, and semi-automatic washers.</p>
+          <ul class="space-y-2 text-sm text-slate-600 mb-6 flex-grow">
+            <li class="flex items-center gap-2"><span class="text-skycool font-bold">•</span> <span data-en="Water drain & pump repair" data-ar="إصلاح طرمبة التصريف ومشاكل الماء">Water drain &amp; pump repair</span></li>
+            <li class="flex items-center gap-2"><span class="text-skycool font-bold">•</span> <span data-en="Spin motor & belt replacement" data-ar="تغيير الموتور والسير والرمان بلي">Spin motor &amp; belt replacement</span></li>
+            <li class="flex items-center gap-2"><span class="text-skycool font-bold">•</span> <span data-en="Error codes & control board fix" data-ar="إصلاح أعطال الكارت ورموز الخطأ">Error codes &amp; control board fix</span></li>
+          </ul>
+          <a href="https://wa.me/966509824856?text=Hello%20Al%20Rashid%20Cooling%2C%20I%20need%20washing%20machine%20repair%20in%20Dhahrat%20Laban" target="_blank" rel="noopener" class="w-full inline-flex items-center justify-center gap-2 bg-wa hover:bg-wa-dark text-white font-bold text-sm py-3 rounded-xl transition">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2z"/></svg>
+            <span data-en="Book via WhatsApp" data-ar="احجز عبر واتساب">Book via WhatsApp</span>
+          </a>
+        </div>
+
+        <!-- Service 3 -->
+        <div class="bg-white rounded-2xl p-7 shadow-md hover:shadow-xl transition duration-300 border border-slate-100 flex flex-col">
+          <div class="w-14 h-14 rounded-2xl bg-skycool/10 text-skycool flex items-center justify-center mb-5">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><path stroke-linecap="round" d="M5 10h14M9 6v1.5M9 13v3"/></svg>
+          </div>
+          <h3 class="text-xl font-bold text-navy mb-2" data-en="Refrigerator Repair" data-ar="صيانة الثلاجات والفريزرات">Refrigerator Repair</h3>
+          <p class="text-slate-600 text-sm mb-4" data-en="Reliable repair for home refrigerators, side-by-side units, and deep freezers." data-ar="صيانة موثوقة للثلاجات المنزلية والدولابي والفريزرات بجميع أنواعها.">Reliable repair for home refrigerators, side-by-side units, and deep freezers.</p>
+          <ul class="space-y-2 text-sm text-slate-600 mb-6 flex-grow">
+            <li class="flex items-center gap-2"><span class="text-skycool font-bold">•</span> <span data-en="Not cooling & thermostat faults" data-ar="إصلاح ضعف التبريد والثرموستات">Not cooling &amp; thermostat faults</span></li>
+            <li class="flex items-center gap-2"><span class="text-skycool font-bold">•</span> <span data-en="Compressor & gas charging" data-ar="تغيير الكمبروسر وتعبئة الغاز">Compressor &amp; gas charging</span></li>
+            <li class="flex items-center gap-2"><span class="text-skycool font-bold">•</span> <span data-en="Door gasket seal & fan motor" data-ar="تغيير جلد الباب ومروحة التبريد">Door gasket seal &amp; fan motor</span></li>
+          </ul>
+          <a href="https://wa.me/966509824856?text=Hello%20Al%20Rashid%20Cooling%2C%20I%20need%20refrigerator%20repair%20in%20Dhahrat%20Laban" target="_blank" rel="noopener" class="w-full inline-flex items-center justify-center gap-2 bg-wa hover:bg-wa-dark text-white font-bold text-sm py-3 rounded-xl transition">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2z"/></svg>
+            <span data-en="Book via WhatsApp" data-ar="احجز عبر واتساب">Book via WhatsApp</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 5. ABOUT US & STATS COUNTER ===================== -->
+  <section id="about" class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-14">
+        <span class="text-skycool font-bold text-xs sm:text-sm uppercase tracking-widest" data-en="About Al Rashid Cooling" data-ar="عن مؤسسة الراشد للتبريد والتكييف">About Al Rashid Cooling</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-navy mt-2 mb-4" data-en="Smart Climate Control, Pure Comfort" data-ar="تحكم ذكي بالتبريد، وراحة تامة لمنزلك">
+          Smart Climate Control, Pure Comfort
+        </h2>
+        <p class="text-slate-600 text-base sm:text-lg leading-relaxed" data-en="Serving homes, villas, apartments, and commercial shops across Dhahrat Laban District, Riyadh. We combine experienced technicians, genuine spare parts, and fast same-day response to restore your comfort without delay." data-ar="نخدم المنازل والفلل والشقق والمحلات التجارية في حي ظهرة لبن بالرياض. نجمع بين خبرة الفنيين، وقطع الغيار الأصلية، والاستجابة السريعة في نفس اليوم لإعادة راحتك دون تأخير.">
+          Serving homes, villas, apartments, and commercial shops across Dhahrat Laban District, Riyadh. We combine experienced technicians, genuine spare parts, and fast same-day response to restore your comfort without delay.
+        </p>
+      </div>
+
+      <!-- Animated Stats Bar -->
+      <div class="bg-navy rounded-2xl p-8 sm:p-10 shadow-xl grid grid-cols-2 lg:grid-cols-4 gap-8 text-center text-white">
+        <div>
+          <div class="text-3xl sm:text-5xl font-extrabold text-skycool counter" dir="ltr" data-target="10" data-suffix="+">0</div>
+          <div class="text-sm text-slate-200 mt-2 font-medium" data-en="Years Experience" data-ar="سنوات خبرة">Years Experience</div>
+        </div>
+        <div>
+          <div class="text-3xl sm:text-5xl font-extrabold text-skycool counter" dir="ltr" data-target="5000" data-suffix="+">0</div>
+          <div class="text-sm text-slate-200 mt-2 font-medium" data-en="Happy Customers" data-ar="عميل سعيد">Happy Customers</div>
+        </div>
+        <div>
+          <div class="text-3xl sm:text-5xl font-extrabold text-skycool counter" dir="ltr" data-target="8000" data-suffix="+">0</div>
+          <div class="text-sm text-slate-200 mt-2 font-medium" data-en="AC Units Repaired" data-ar="مكيف تمت صيانته">AC Units Repaired</div>
+        </div>
+        <div>
+          <div class="text-3xl sm:text-5xl font-extrabold text-skycool counter" dir="ltr" data-target="100" data-suffix="%">0</div>
+          <div class="text-sm text-slate-200 mt-2 font-medium" data-en="Repair Guarantee" data-ar="ضمان على الصيانة">Repair Guarantee</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 6. OUR PROCESS SECTION ===================== -->
+  <section id="process" class="py-20 bg-slatebg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <span class="text-skycool font-bold text-xs sm:text-sm uppercase tracking-widest" data-en="How It Works" data-ar="كيف نعمل">How It Works</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-navy mt-2 mb-3" data-en="Our Simple 3-Step Process" data-ar="ثلاث خطوات بسيطة لصيانة جهازك">Our Simple 3-Step Process</h2>
+        <p class="text-slate-600" data-en="Hassle-free repair from your first WhatsApp message to guaranteed cooling." data-ar="صيانة مريحة من أول رسالة واتساب حتى عودة التبريد بضمان كامل.">Hassle-free repair from your first WhatsApp message to guaranteed cooling.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="bg-white p-8 rounded-2xl shadow-md border border-slate-100 text-center">
+          <div class="w-14 h-14 mx-auto rounded-2xl bg-skycool text-white font-extrabold text-xl flex items-center justify-center shadow-lg mb-5">1</div>
+          <h3 class="text-xl font-bold text-navy mb-2" data-en="Consultation & Diagnosis" data-ar="التواصل والفحص الميداني">Consultation &amp; Diagnosis</h3>
+          <p class="text-slate-600 text-sm leading-relaxed" data-en="Message us on WhatsApp at 0509824856. Our technician arrives in Dhahrat Laban to inspect and pinpoint the exact fault." data-ar="تواصل معنا عبر واتساب 0509824856. يصل الفني إلى موقعك في حي ظهرة لبن لفحص الجهاز وتحديد العطل بدقة.">Message us on WhatsApp at 0509824856. Our technician arrives in Dhahrat Laban to inspect and pinpoint the exact fault.</p>
+        </div>
+
+        <div class="bg-white p-8 rounded-2xl shadow-md border border-slate-100 text-center">
+          <div class="w-14 h-14 mx-auto rounded-2xl bg-navy text-white font-extrabold text-xl flex items-center justify-center shadow-lg mb-5">2</div>
+          <h3 class="text-xl font-bold text-navy mb-2" data-en="Get Recommendation" data-ar="تقرير العطل والتكلفة">Get Recommendation</h3>
+          <p class="text-slate-600 text-sm leading-relaxed" data-en="We explain the fault clearly and provide an honest, upfront price estimate before starting any repair work." data-ar="نشرح لك العطل بوضوح ونقدم لك تسعيرة شفافة ومناسبة قبل البدء بأي عمل صيانة.">We explain the fault clearly and provide an honest, upfront price estimate before starting any repair work.</p>
+        </div>
+
+        <div class="bg-white p-8 rounded-2xl shadow-md border border-slate-100 text-center">
+          <div class="w-14 h-14 mx-auto rounded-2xl bg-wa text-white font-extrabold text-xl flex items-center justify-center shadow-lg mb-5">3</div>
+          <h3 class="text-xl font-bold text-navy mb-2" data-en="Repair or Install" data-ar="الإصلاح أو التركيب بضمان">Repair or Install</h3>
+          <p class="text-slate-600 text-sm leading-relaxed" data-en="With your approval, we repair or install using genuine parts, test cooling performance, and back it with warranty." data-ar="بعد موافقتك، نقوم بالإصلاح أو التركيب باستخدام قطع غيار أصلية مع اختبار التبريد وتقديم ضمان على العمل.">With your approval, we repair or install using genuine parts, test cooling performance, and back it with warranty.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 7. 24/7 EMERGENCY BANNER ===================== -->
+  <section class="py-16 bg-gradient-to-r from-navy via-navy-light to-skycool-dark text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row items-center justify-between gap-8 text-center lg:text-start">
+      <div>
+        <span class="inline-block bg-red-600 text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider mb-3" data-en="24/7 Emergency Response" data-ar="استجابة طارئة 24/7">24/7 Emergency Response</span>
+        <h2 class="text-2xl sm:text-4xl font-extrabold mb-2" data-en="AC Stopped Cooling in Dhahrat Laban?" data-ar="توقف المكيف عن التبريد في ظهرة لبن؟">AC Stopped Cooling in Dhahrat Laban?</h2>
+        <p class="text-sky-100 text-sm sm:text-base max-w-2xl" data-en="Our rapid-dispatch technicians are ready day and night across Dhahrat Laban District to get your cooling back fast." data-ar="فنيونا جاهزون على مدار الساعة في حي ظهرة لبن بالرياض لإعادة التبريد بأسرع وقت ممكن.">Our rapid-dispatch technicians are ready day and night across Dhahrat Laban District to get your cooling back fast.</p>
+      </div>
+      <div class="shrink-0">
+        <a href="https://wa.me/966509824856" target="_blank" rel="noopener" class="inline-flex items-center gap-2.5 bg-wa hover:bg-wa-dark text-white font-extrabold px-8 py-4 rounded-xl shadow-lg transition text-base">
+          <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2z"/></svg>
+          <span data-en="WhatsApp Emergency: 0509824856" data-ar="واتساب الطوارئ: 0509824856">WhatsApp Emergency: 0509824856</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 8. INTERACTIVE FAQ ACCORDION ===================== -->
+  <section id="faqs" class="py-20 bg-white">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <span class="text-skycool font-bold text-xs sm:text-sm uppercase tracking-widest" data-en="FAQs" data-ar="الأسئلة الشائعة">FAQs</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-navy mt-2 mb-3" data-en="Frequently Asked Questions" data-ar="أسئلة متكررة حول خدماتنا">Frequently Asked Questions</h2>
+        <p class="text-slate-600" data-en="Quick answers about our repair services in Dhahrat Laban, Riyadh." data-ar="إجابات سريعة حول خدمات الصيانة في حي ظهرة لبن، الرياض.">Quick answers about our repair services in Dhahrat Laban, Riyadh.</p>
+      </div>
+
+      <div class="space-y-4">
+        <div class="faq-item bg-slatebg rounded-2xl border border-slate-200/70 overflow-hidden">
+          <button class="faq-trigger w-full flex items-center justify-between text-start px-6 py-5 font-bold text-navy hover:text-skycool transition gap-4">
+            <span data-en="How fast can you reach my location in Dhahrat Laban, Riyadh?" data-ar="ما مدى سرعة وصولكم إلى موقعي في حي ظهرة لبن؟">How fast can you reach my location in Dhahrat Laban, Riyadh?</span>
+            <svg class="w-5 h-5 faq-chevron text-skycool transition-transform duration-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div class="faq-content px-6 text-slate-600 text-sm leading-relaxed">
+            <div class="pb-5" data-en="Because our team is based directly in Dhahrat Laban District (RDLC3939, Yanbu St), we offer same-day service and usually arrive within 45–90 minutes for urgent breakdowns." data-ar="بما أن فريقنا متواجد مباشرة في حي ظهرة لبن (RDLC3939، شارع ينبع)، نوفر خدمة في نفس اليوم وعادةً نصل خلال 45 إلى 90 دقيقة للحالات العاجلة.">Because our team is based directly in Dhahrat Laban District (RDLC3939, Yanbu St), we offer same-day service and usually arrive within 45–90 minutes for urgent breakdowns.</div>
+          </div>
+        </div>
+
+        <div class="faq-item bg-slatebg rounded-2xl border border-slate-200/70 overflow-hidden">
+          <button class="faq-trigger w-full flex items-center justify-between text-start px-6 py-5 font-bold text-navy hover:text-skycool transition gap-4">
+            <span data-en="How often should I clean and service my AC in Riyadh?" data-ar="كم مرة يجب تنظيف وصيانة المكيف في الرياض؟">How often should I clean and service my AC in Riyadh?</span>
+            <svg class="w-5 h-5 faq-chevron text-skycool transition-transform duration-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div class="faq-content px-6 text-slate-600 text-sm leading-relaxed">
+            <div class="pb-5" data-en="In Riyadh's dusty summer heat, we recommend servicing and washing your AC filters and coils every 3 to 4 months for optimal cooling and lower electricity bills." data-ar="في أجواء الرياض الصيفية، ننصح بغسيل فلاتر ووحدات المكيف كل 3 إلى 4 أشهر للحصول على أفضل تبريد وتقليل فاتورة الكهرباء.">In Riyadh's dusty summer heat, we recommend servicing and washing your AC filters and coils every 3 to 4 months for optimal cooling and lower electricity bills.</div>
+          </div>
+        </div>
+
+        <div class="faq-item bg-slatebg rounded-2xl border border-slate-200/70 overflow-hidden">
+          <button class="faq-trigger w-full flex items-center justify-between text-start px-6 py-5 font-bold text-navy hover:text-skycool transition gap-4">
+            <span data-en="Do you handle AC gas refilling and leak detection?" data-ar="هل توفرون تعبئة غاز الفريون وكشف التهريب؟">Do you handle AC gas refilling and leak detection?</span>
+            <svg class="w-5 h-5 faq-chevron text-skycool transition-transform duration-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div class="faq-content px-6 text-slate-600 text-sm leading-relaxed">
+            <div class="pb-5" data-en="Yes! We inspect for leaks first, repair any copper pipe leaks, and refill with original refrigerant gas (R410A, R22, R32)." data-ar="نعم، نقوم أولاً بفحص وكشف مكان التهريب وإصلاحه، ثم تعبئة غاز الفريون الأصلي (R410A, R22, R32).">Yes! We inspect for leaks first, repair any copper pipe leaks, and refill with original refrigerant gas (R410A, R22, R32).</div>
+          </div>
+        </div>
+
+        <div class="faq-item bg-slatebg rounded-2xl border border-slate-200/70 overflow-hidden">
+          <button class="faq-trigger w-full flex items-center justify-between text-start px-6 py-5 font-bold text-navy hover:text-skycool transition gap-4">
+            <span data-en="Which washing machine and refrigerator brands do you repair?" data-ar="ما هي ماركات الغسالات والثلاجات التي تقومون بصيانتها؟">Which washing machine and refrigerator brands do you repair?</span>
+            <svg class="w-5 h-5 faq-chevron text-skycool transition-transform duration-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div class="faq-content px-6 text-slate-600 text-sm leading-relaxed">
+            <div class="pb-5" data-en="We repair all major brands including Samsung, LG, Bosch, Whirlpool, Hitachi, Panasonic, Toshiba, Gree, Midea, Carrier, and more." data-ar="نقوم بصيانة جميع الماركات العالمية مثل سامسونج، إل جي، بوش، هيتاشي، باناسونيك، توشيبا، جري، ميديا، كارير وغيرها.">We repair all major brands including Samsung, LG, Bosch, Whirlpool, Hitachi, Panasonic, Toshiba, Gree, Midea, Carrier, and more.</div>
+          </div>
+        </div>
+
+        <div class="faq-item bg-slatebg rounded-2xl border border-slate-200/70 overflow-hidden">
+          <button class="faq-trigger w-full flex items-center justify-between text-start px-6 py-5 font-bold text-navy hover:text-skycool transition gap-4">
+            <span data-en="Do your repairs come with a warranty?" data-ar="هل يوجد ضمان على أعمال الصيانة وقطع الغيار؟">Do your repairs come with a warranty?</span>
+            <svg class="w-5 h-5 faq-chevron text-skycool transition-transform duration-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div class="faq-content px-6 text-slate-600 text-sm leading-relaxed">
+            <div class="pb-5" data-en="Yes, all repairs and replacement parts installed by Al Rashid Cooling include a service guarantee for complete peace of mind." data-ar="نعم، جميع أعمال الصيانة وقطع الغيار التي يتم تركيبها بواسطة مؤسسة الراشد للتبريد والتكييف مشمولة بالضمان.">Yes, all repairs and replacement parts installed by Al Rashid Cooling include a service guarantee for complete peace of mind.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 9. CONTACT & NATIONAL ADDRESS SECTION ===================== -->
+  <section id="contact" class="py-20 bg-slatebg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <span class="text-skycool font-bold text-xs sm:text-sm uppercase tracking-widest" data-en="Contact & Location" data-ar="التواصل والعنوان الوطني">Contact &amp; Location</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-navy mt-2 mb-3" data-en="National Address & WhatsApp" data-ar="العنوان الوطني والتواصل المباشر">National Address &amp; WhatsApp</h2>
+        <p class="text-slate-600" data-en="Reach us instantly on WhatsApp or open our verified Dhahrat Laban location in Google Maps." data-ar="تواصل معنا فوراً عبر واتساب أو افتح موقعنا في حي ظهرة لبن مباشرة على خرائط جوجل.">Reach us instantly on WhatsApp or open our verified Dhahrat Laban location in Google Maps.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
+        <!-- Left: Full SPL National Address & Direct WhatsApp -->
+        <div class="bg-white rounded-2xl p-8 shadow-lg border border-slate-100 flex flex-col justify-between">
+          <div>
+            <div class="flex items-start justify-between gap-4 mb-6">
+              <div>
+                <h3 class="text-2xl font-extrabold text-navy" data-en="Al Rashid Cooling" data-ar="مؤسسة الراشد للتبريد والتكييف">Al Rashid Cooling</h3>
+                <p class="text-skycool font-bold text-sm mt-1" data-en="Official Saudi National Address (SPL)" data-ar="العنوان الوطني الرسمي (سبل)">Official Saudi National Address (SPL)</p>
+              </div>
+              <span class="bg-skycool/10 text-skycool font-extrabold text-sm px-3.5 py-1.5 rounded-xl shrink-0" dir="ltr">RDLC3939</span>
+            </div>
+
+            <!-- Structured Address Grid -->
+            <div class="grid grid-cols-2 gap-4 bg-slatebg rounded-2xl p-5 border border-slate-200/70 mb-6 text-sm">
+              <div>
+                <div class="text-xs font-bold text-slate-400" data-en="Building Number" data-ar="رقم المبنى">Building Number</div>
+                <div class="font-extrabold text-navy mt-0.5" dir="ltr">3939</div>
+              </div>
+              <div>
+                <div class="text-xs font-bold text-slate-400" data-en="Street" data-ar="الشارع">Street</div>
+                <div class="font-extrabold text-navy mt-0.5" data-en="Yanbu Street" data-ar="شارع ينبع">Yanbu Street</div>
+              </div>
+              <div>
+                <div class="text-xs font-bold text-slate-400" data-en="Secondary Number" data-ar="الرقم الفرعي">Secondary Number</div>
+                <div class="font-extrabold text-navy mt-0.5" dir="ltr">7467</div>
+              </div>
+              <div>
+                <div class="text-xs font-bold text-slate-400" data-en="District" data-ar="الحي">District</div>
+                <div class="font-extrabold text-navy mt-0.5" data-en="Dhahrat Laban Dist." data-ar="حي ظهرة لبن">Dhahrat Laban Dist.</div>
+              </div>
+              <div>
+                <div class="text-xs font-bold text-slate-400" data-en="Postal Code" data-ar="الرمز البريدي">Postal Code</div>
+                <div class="font-extrabold text-navy mt-0.5" dir="ltr">13787</div>
+              </div>
+              <div>
+                <div class="text-xs font-bold text-slate-400" data-en="City" data-ar="المدينة">City</div>
+                <div class="font-extrabold text-navy mt-0.5" data-en="Riyadh, Saudi Arabia" data-ar="الرياض، المملكة العربية السعودية">Riyadh, Saudi Arabia</div>
+              </div>
+            </div>
+
+            <div class="space-y-3 text-sm">
+              <div class="flex items-center gap-3">
+                <span class="font-bold text-slate-500" data-en="WhatsApp:" data-ar="واتساب:">WhatsApp:</span>
+                <a href="https://wa.me/966509824856" target="_blank" rel="noopener" class="font-extrabold text-wa hover:underline" dir="ltr">0509824856</a>
+              </div>
+              <div class="flex items-center gap-3">
+                <span class="font-bold text-slate-500" data-en="Email:" data-ar="البريد الإلكتروني:">Email:</span>
+                <a href="mailto:info@alrashidcooling.com" class="font-bold text-navy hover:text-skycool" dir="ltr">info@alrashidcooling.com</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-8 pt-6 border-t border-slate-100">
+            <a href="https://wa.me/966509824856" target="_blank" rel="noopener" class="w-full inline-flex items-center justify-center gap-2.5 bg-wa hover:bg-wa-dark text-white font-extrabold py-3.5 px-6 rounded-xl shadow-md transition text-base">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2z"/></svg>
+              <span data-en="Chat Directly on WhatsApp" data-ar="تواصل مباشرة عبر واتساب">Chat Directly on WhatsApp</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right: Interactive Location Pin Card for RDLC3939 -->
+        <div id="location-card" class="bg-white rounded-2xl overflow-hidden shadow-lg border border-slate-100 flex flex-col min-h-[380px]">
+          <div class="bg-navy text-white px-6 py-4 flex items-center justify-between">
+            <div class="flex items-center gap-2 font-bold text-sm">
+              <svg class="w-4 h-4 text-skycool" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a2 2 0 01-2.828 0l-4.243-4.243a8 8 0 1111.314 0z"/></svg>
+              <span data-en="Location Pin" data-ar="موقع الخدمة">Location Pin</span>
+            </div>
+            <span class="text-xs text-sky-200 font-bold" dir="ltr">RDLC3939</span>
+          </div>
+
+          <!-- Stylized Map Grid Background -->
+          <div class="relative flex-grow flex flex-col items-center justify-center p-8 text-center bg-gradient-to-br from-sky-50 via-white to-slatebg overflow-hidden">
+            <svg class="absolute inset-0 w-full h-full opacity-40 pointer-events-none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <pattern id="mapGrid" width="40" height="40" patternUnits="userSpaceOnUse">
+                  <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#cbd5e1" stroke-width="1"/>
+                </pattern>
+              </defs>
+              <rect width="100%" height="100%" fill="url(#mapGrid)" />
+              <path d="M0 140 Q 180 120, 320 190 T 650 150" stroke="#93c5fd" stroke-width="5" fill="none" opacity="0.6"/>
+              <path d="M140 0 Q 200 180, 170 380" stroke="#bae6fd" stroke-width="4" fill="none" opacity="0.7"/>
+            </svg>
+
+            <!-- Glowing Location Pin -->
+            <div class="relative z-10 mb-5 pin-float">
+              <div class="w-24 h-24 rounded-full bg-skycool/15 flex items-center justify-center shadow-inner">
+                <div class="w-16 h-16 rounded-full bg-skycool/25 flex items-center justify-center">
+                  <div class="w-12 h-12 rounded-full bg-navy text-skycool flex items-center justify-center shadow-xl">
+                    <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 010-5 2.5 2.5 0 010 5z"/></svg>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="relative z-10">
+              <h4 class="text-2xl font-extrabold text-navy" data-en="RDLC3939 · Dhahrat Laban Dist." data-ar="RDLC3939 · حي ظهرة لبن">RDLC3939 · Dhahrat Laban Dist.</h4>
+              <p class="text-skycool font-bold text-sm mt-1 mb-6" data-en="3939 Yanbu Street, Secondary 7467, Riyadh 13787" data-ar="3939 شارع ينبع، الرقم الفرعي 7467، الرياض 13787">3939 Yanbu Street, Secondary 7467, Riyadh 13787</p>
+              <a href="https://www.google.com/maps/search/?api=1&query=RDLC3939+Dhahrat+Laban+Riyadh+13787" target="_blank" rel="noopener" class="inline-flex items-center gap-2 bg-navy hover:bg-navy-light text-white font-bold px-7 py-3.5 rounded-xl shadow-md transition text-sm">
+                <svg class="w-4 h-4 text-skycool" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a2 2 0 01-2.828 0l-4.243-4.243a8 8 0 1111.314 0z"/></svg>
+                <span data-en="Open in Google Maps" data-ar="افتح في خرائط جوجل">Open in Google Maps</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 10. FOOTER ===================== -->
+  <footer class="bg-navy text-slate-300 pt-14 pb-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-10 border-b border-white/10">
+        <div>
+          <div class="font-extrabold text-xl text-white" data-en="Al Rashid Cooling" data-ar="مؤسسة الراشد للتبريد والتكييف">Al Rashid Cooling</div>
+          <p class="text-sm text-slate-400 leading-relaxed mt-3" data-en="Professional AC, washing machine, and refrigerator repair services across Dhahrat Laban District, Riyadh, Saudi Arabia." data-ar="خدمات احترافية لصيانة المكيفات والغسالات والثلاجات في حي ظهرة لبن، الرياض، المملكة العربية السعودية.">
+            Professional AC, washing machine, and refrigerator repair services across Dhahrat Laban District, Riyadh, Saudi Arabia.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="text-white font-bold mb-4" data-en="Quick Links" data-ar="روابط سريعة">Quick Links</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="#home" class="hover:text-skycool transition" data-en="Home" data-ar="الرئيسية">Home</a></li>
+            <li><a href="#services" class="hover:text-skycool transition" data-en="Services" data-ar="خدماتنا">Services</a></li>
+            <li><a href="#about" class="hover:text-skycool transition" data-en="About Us" data-ar="من نحن">About Us</a></li>
+            <li><a href="#process" class="hover:text-skycool transition" data-en="Our Process" data-ar="آلية العمل">Our Process</a></li>
+            <li><a href="#faqs" class="hover:text-skycool transition" data-en="FAQs" data-ar="الأسئلة الشائعة">FAQs</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-white font-bold mb-4" data-en="National Address & Contact" data-ar="العنوان الوطني والتواصل">National Address &amp; Contact</h4>
+          <ul class="space-y-2.5 text-sm">
+            <li><a href="https://wa.me/966509824856" target="_blank" rel="noopener" class="text-wa font-semibold hover:underline"><span data-en="WhatsApp:" data-ar="واتساب:">WhatsApp:</span> <span dir="ltr">0509824856</span></a></li>
+            <li><a href="mailto:info@alrashidcooling.com" class="hover:text-white transition" dir="ltr">info@alrashidcooling.com</a></li>
+            <li data-en="RDLC3939 · 3939 Yanbu St, Secondary 7467, Dhahrat Laban Dist., Riyadh 13787" data-ar="RDLC3939 · 3939 شارع ينبع، الفرعي 7467، حي ظهرة لبن، الرياض 13787">RDLC3939 · 3939 Yanbu St, Secondary 7467, Dhahrat Laban Dist., Riyadh 13787</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-6 text-center text-xs text-slate-400" data-en="© 2026 Al Rashid Cooling. All rights reserved." data-ar="© 2026 مؤسسة الراشد للتبريد والتكييف. جميع الحقوق محفوظة.">
+        &copy; 2026 Al Rashid Cooling. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================== 11. FLOATING WHATSAPP BUTTON ONLY ===================== -->
+  <a
+    href="https://wa.me/966509824856"
+    target="_blank"
+    rel="noopener"
+    title="WhatsApp: 0509824856"
+    aria-label="WhatsApp"
+    class="wa-pulse fixed bottom-6 right-6 z-40 w-15 h-15 p-3.5 rounded-full bg-wa hover:bg-wa-dark text-white flex items-center justify-center shadow-2xl transition"
+  >
+    <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.01c-.24.68-1.42 1.31-1.95 1.38-.5.07-1.12.1-1.81-.12-.42-.13-.95-.31-1.64-.61-2.88-1.24-4.76-4.14-4.9-4.33-.14-.19-1.17-1.56-1.17-2.97 0-1.41.74-2.1 1-2.38.26-.28.57-.35.76-.35.19 0 .38 0 .55.01.18.01.42-.07.65.49.24.58.81 1.99.88 2.13.07.14.12.31.02.5-.1.19-.15.31-.29.47-.14.17-.3.37-.43.5-.14.14-.29.3-.13.58.17.28.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.29 1.41.28.14.45.12.62-.07.17-.19.71-.83.9-1.11.19-.28.38-.24.64-.14.26.1 1.66.78 1.95.92.28.14.47.21.54.33.07.12.07.68-.17 1.36z"/></svg>
+  </a>
+
+  <!-- ===================== INTERACTIVE SCRIPTS ===================== -->
+  <script>
+    // Bilingual EN / AR Toggle with RTL Support
+    let currentLang = 'en';
+
+    function toggleLanguage() {
+      currentLang = currentLang === 'en' ? 'ar' : 'en';
+      const htmlEl = document.documentElement;
+      htmlEl.setAttribute('lang', currentLang);
+      htmlEl.setAttribute('dir', currentLang === 'ar' ? 'rtl' : 'ltr');
+
+      document.querySelectorAll('[data-en][data-ar]').forEach(el => {
+        el.textContent = el.getAttribute('data-' + currentLang);
+      });
+
+      document.querySelectorAll('.lang-toggle-label').forEach(btn => {
+        btn.textContent = currentLang === 'en' ? 'العربية' : 'EN';
+      });
+    }
+
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // Smooth FAQ Accordion
+    document.querySelectorAll('.faq-trigger').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = btn.parentElement;
+        const wasActive = item.classList.contains('active');
+        document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('active'));
+        if (!wasActive) item.classList.add('active');
+      });
+    });
+
+    // Animated Stats Counters
+    const counters = document.querySelectorAll('.counter');
+    let hasAnimated = false;
+    const runCounters = () => {
+      counters.forEach(counter => {
+        const target = parseInt(counter.getAttribute('data-target'), 10);
+        const suffix = counter.getAttribute('data-suffix') || '';
+        const duration = 1200;
+        const start = performance.now();
+
+        const step = (now) => {
+          const progress = Math.min((now - start) / duration, 1);
+          const current = Math.floor(progress * target);
+          counter.textContent = current.toLocaleString() + suffix;
+          if (progress < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      });
+    };
+
+    const statsObserver = new IntersectionObserver((entries) => {
+      if (entries.some(e => e.isIntersecting) && !hasAnimated) {
+        hasAnimated = true;
+        runCounters();
+      }
+    }, { threshold: 0.3 });
+
+    if (counters.length) {
+      statsObserver.observe(counters[0].parentElement.parentElement);
+    }
+  </script>
+</body>
+</html>
